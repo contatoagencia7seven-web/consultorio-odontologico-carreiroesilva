@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clínica Sorriso — Odontologia</title>
+  <meta name="description" content="Clínica odontológica com atendimento humanizado. Limpezas, restaurações, ortodontia e mais. Agende sua avaliação." />
+  <meta property="og:title" content="Clínica Sorriso — Odontologia" />
+  <meta property="og:description" content="Atendimento odontológico completo para toda a família. Agende sua consulta." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://seudominio.com" />
+  <meta property="og:image" content="/img/og-image.jpg" />
+  <link rel="icon" href="/img/favicon.png" />
+  <style>
+    :root{
+      --bg:#0b1020;            /* fundo escuro elegante */
+      --card:#121936;          /* cartões */
+      --prim:#4dd0e1;          /* ciano */
+      --prim-strong:#00bcd4;   /* ciano forte */
+      --text:#e9eef7;          /* texto principal */
+      --muted:#9fb1d6;         /* texto secundário */
+      --accent:#a5f3fc;        /* detalhes */
+      --warning:#fbbf24;       /* destaque */
+      --ok:#34d399;            /* sucesso */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --radius-lg: 22px;
+      --max: 1200px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:radial-gradient(1200px 600px at 10% -10%,#16214b,transparent),radial-gradient(1200px 600px at 100% 10%,#10204b,transparent),var(--bg);color:var(--text)}
+    img{max-width:100%;display:block}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--max);margin:auto;padding:0 20px}
+
+    /* Header */
+    header{position:sticky;top:0;background:rgba(11,16,32,.8);backdrop-filter:blur(8px);z-index:20;border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.3px}
+    .brand__logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--prim),var(--prim-strong));display:grid;place-items:center;box-shadow:var(--shadow)}
+    .brand__logo span{font-weight:900;color:#001018}
+    nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0}
+    nav a{padding:8px 12px;border-radius:999px}
+    nav a:hover{background:rgba(255,255,255,.06)}
+    .cta{display:flex;gap:12px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.12);padding:10px 16px;border-radius:999px;color:var(--text);text-decoration:none;box-shadow:none}
+    .btn--primary{background:linear-gradient(135deg,var(--prim),var(--prim-strong));color:#001018;border:none}
+    .btn--ghost:hover{background:rgba(255,255,255,.06)}
+
+    /* Hero */
+    .hero{padding:64px 0 28px}
+    .hero__content{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+    .tag{display:inline-flex;gap:8px;align-items:center;background:rgba(77,208,225,.12);border:1px solid rgba(77,208,225,.35);padding:6px 10px;border-radius:999px;color:var(--accent);font-size:14px}
+    h1{font-size:clamp(28px,5vw,50px);line-height:1.1;margin:14px 0 10px}
+    .lead{color:var(--muted);font-size:18px}
+    .hero__card{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.1);padding:20px;border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+    .hero__grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+    .hero__item{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px}
+    .hero__item strong{display:block}
+
+    /* Sections */
+    section{padding:56px 0}
+    .section__title{font-size:28px;margin:0 0 8px}
+    .section__desc{color:var(--muted);margin:0 0 24px}
+
+    /* Serviços */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .card h3{margin:6px 0 8px}
+    .pill{display:inline-block;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted)}
+
+    /* Equipe */
+    .team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .doc{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);overflow:hidden}
+    .doc__img{aspect-ratio:4/3;background:#0e162e}
+    .doc__body{padding:14px}
+    .doc__name{font-weight:700}
+    .doc__role{color:var(--muted);font-size:14px}
+
+    /* Depoimentos */
+    .testis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .quote{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:18px;position:relative}
+    .quote:before{content:"\201C";position:absolute;top:-10px;left:12px;font-size:60px;color:rgba(255,255,255,.15)}
+
+    /* Contato */
+    .contact{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+    form{display:grid;gap:12px}
+    label{font-size:14px;color:var(--muted)}
+    input,textarea,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:var(--text)}
+    textarea{min-height:120px}
+    .helper{font-size:12px;color:var(--muted)}
+
+    /* Footer */
+    footer{padding:30px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.06)}
+
+    /* Responsivo */
+    @media (max-width: 980px){
+      .hero__content{grid-template-columns:1fr}
+      .grid,.team,.testis{grid-template-columns:1fr 1fr}
+      .contact{grid-template-columns:1fr}
+    }
+    @media (max-width: 600px){
+      nav ul{display:none}
+      .grid,.team,.testis{grid-template-columns:1fr}
+      .brand__logo{width:32px;height:32px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#topo" class="brand" aria-label="Página inicial">
+        <div class="brand__logo" aria-hidden="true"><span>🦷</span></div>
+        <span>Clínica Sorriso</span>
+      </a>
+      <nav aria-label="principal">
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#equipe">Equipe</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="cta">
+        <a class="btn btn--ghost" href="#contato">Agendar</a>
+        <a class="btn btn--primary" href="https://wa.me/5599999999999" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__content">
+        <div>
+          <span class="tag">🌟 Atendimento humanizado</span>
+          <h1>Odontologia moderna para <span style="color:var(--accent)">sorrisos de confiança</span></h1>
+          <p class="lead">Limpezas, restaurações, clareamento, implantes e ortodontia com profissionais experientes e equipamentos de última geração.</p>
+          <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap">
+            <a class="btn btn--primary" href="#contato">Agendar avaliação</a>
+            <a class="btn" href="#servicos">Ver serviços</a>
+          </div>
+          <div class="hero__grid">
+            <div class="hero__item"><strong>💳 Sem surpresas</strong><span class="muted">Orçamentos claros e opções de parcelamento.</span></div>
+            <div class="hero__item"><strong>🕒 Horários estendidos</strong><span class="muted">Atendimento também no início da noite.</span></div>
+            <div class="hero__item"><strong>🏥 Estrutura completa</strong><span class="muted">Raio-X, profilaxia e emergência.</span></div>
+            <div class="hero__item"><strong>📍 Fácil acesso</strong><span class="muted">Perto do metrô — estacionamento conveniado.</span></div>
+          </div>
+        </div>
+        <div class="hero__card" aria-label="informações de destaque">
+          <h2 class="section__title">Horários</h2>
+          <p class="section__desc">Seg–Sex: 8h–20h • Sáb: 9h–14h</p>
+          <div class="grid" style="grid-template-columns:1fr 1fr">
+            <div class="card"><strong>Emergências</strong><p class="muted">Atendimento rápido e acolhido.</p></div>
+            <div class="card"><strong>Primeira consulta</strong><p class="muted">Avaliação + plano de tratamento.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos">
+      <div class="container">
+        <h2 class="section__title">Serviços</h2>
+        <p class="section__desc">Tratamentos para todas as idades, com foco em prevenção e estética.</p>
+        <div class="grid">
+          <div class="card">
+            <span class="pill">Prevenção</span>
+            <h3>Limpeza e profilaxia</h3>
+            <p class="muted">Remoção de placa e tártaro, polimento e orientação de higiene.</p>
+          </div>
+          <div class="card">
+            <span class="pill">Estética</span>
+            <h3>Clareamento dental</h3>
+            <p class="muted">Clareamento em consultório e kits supervisionados.</p>
+          </div>
+          <div class="card">
+            <span class="pill">Restaurador</span>
+            <h3>Restaurações</h3>
+            <p class="muted">Resinas estéticas e substituição de restaurações antigas.</p>
+          </div>
+          <div class="card">
+            <span class="pill">Ortodontia</span>
+            <h3>Aparelhos</h3>
+            <p class="muted">Metálico, estético e alinhadores.</p>
+          </div>
+          <div class="card">
+            <span class="pill">Implantodontia</span>
+            <h3>Implantes</h3>
+            <p class="muted">Planejamento 3D e carga imediata quando indicado.</p>
+          </div>
+          <div class="card">
+            <span class="pill">Cirurgia</span>
+            <h3>Extrações</h3>
+            <p class="muted">Inclusos e terceiros molares com segurança.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPE -->
+    <section id="equipe">
+      <div class="container">
+        <h2 class="section__title">Nossa equipe</h2>
+        <p class="section__desc">Especialistas que tratam você como família.</p>
+        <div class="team">
+          <article class="doc">
+            <div class="doc__img"><img src="/img/dra-ana.jpg" alt="Dra. Ana, dentista" /></div>
+            <div class="doc__body">
+              <div class="doc__name">Dra. Ana Souza</div>
+              <div class="doc__role">CRO 00000 • Ortodontia</div>
+            </div>
+          </article>
+          <article class="doc">
+            <div class="doc__img"><img src="/img/dr-carlos.jpg" alt="Dr. Carlos, dentista" /></div>
+            <div class="doc__body">
+              <div class="doc__name">Dr. Carlos Lima</div>
+              <div class="doc__role">CRO 00000 • Implantes</div>
+            </div>
+          </article>
+          <article class="doc">
+            <div class="doc__img"><img src="/img/dra-luiza.jpg" alt="Dra. Luiza, dentista" /></div>
+            <div class="doc__body">
+              <div class="doc__name">Dra. Luiza Alves</div>
+              <div class="doc__role">CRO 00000 • Clínica geral</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos">
+      <div class="container">
+        <h2 class="section__title">O que dizem</h2>
+        <p class="section__desc">Alguns relatos de pacientes satisfeitos.</p>
+        <div class="testis">
+          <div class="quote"><p>"Equipe atenciosa e ambiente impecável. Meu clareamento ficou perfeito."</p><strong>— Marina F.</strong></div>
+          <div class="quote"><p>"Fiz um implante e todo o processo foi muito tranquilo. Recomendo!"</p><strong>— João P.</strong></div>
+          <div class="quote"><p>"Excelente atendimento infantil. Minha filha adorou a consulta!"</p><strong>— Paula R.</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="container contact">
+        <div>
+          <h2 class="section__title">Fale com a gente</h2>
+          <p class="section__desc">Agende pelo formulário, WhatsApp ou telefone.</p>
+          <!-- Opção 1: mailto (sem backend) -->
+          <form action="mailto:contato@seudominio.com" method="post" enctype="text/plain">
+            <div>
+              <label for="nome">Nome</label>
+              <input id="nome" name="Nome" required placeholder="Seu nome" />
+            </div>
+            <div>
+              <label for="tel">Telefone</label>
+              <input id="tel" name="Telefone" type="tel" placeholder="(00) 00000-0000" />
+            </div>
+            <div>
+              <label for="email">E‑mail</label>
+              <input id="email" name="Email" type="email" required placeholder="voce@exemplo.com" />
+            </div>
+            <div>
+              <label for="servico">Interesse</label>
+              <select id="servico" name="Serviço">
+                <option>Limpeza</option>
+                <option>Clareamento</option>
+                <option>Ortodontia</option>
+                <option>Implantes</option>
+                <option>Outros</option>
+              </select>
+            </div>
+            <div>
+              <label for="msg">Mensagem</label>
+              <textarea id="msg" name="Mensagem" placeholder="Conte um pouco do que precisa..."></textarea>
+            </div>
+            <button class="btn btn--primary" type="submit">Enviar</button>
+            <p class="helper">Dica: para um formulário mais robusto futuramente, você pode usar serviços como Formspree ou Netlify Forms.</p>
+          </form>
+        </div>
+        <aside class="card">
+          <h3>Contato direto</h3>
+          <p><strong>WhatsApp:</strong> <a href="https://wa.me/5599999999999" target="_blank" rel="noopener">(99) 99999‑9999</a></p>
+          <p><strong>Telefone:</strong> (00) 0000‑0000</p>
+          <p><strong>E‑mail:</strong> <a href="mailto:contato@seudominio.com">contato@seudominio.com</a></p>
+          <hr style="border-color:rgba(255,255,255,.1)">
+          <h3>Endereço</h3>
+          <p>Av. Exemplo, 123 — Centro, Sua Cidade</p>
+          <div style="border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.12)">
+            <!-- Substitua o q= pelo seu endereço -->
+            <iframe title="Mapa da clínica" src="https://www.google.com/maps?q=Av.+Exemplo,+123&output=embed" width="100%" height="240" style="border:0"></iframe>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+      <div>© <span id="year"></span> Clínica Sorriso • CRO 00000</div>
+      <div>Site simples e sem mensalidade • <a href="#topo">voltar ao topo ↥</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Atualiza ano no rodapé
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
